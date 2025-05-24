@@ -13,9 +13,9 @@ LearnMCP-xAPI is designed to work with any xAPI 1.0.3 compliant Learning Record 
 - [SQL LRS Integration](SQL-LRS-Setup) - Complete setup guide for SQL LRS as your local development LRS
 - More LRS integrations coming soon...
 
-## [MCP Client Integrations](MCP-Client-Integrations)
+## MCP Client Integrations
 
-Learn how to connect LearnMCP-xAPI with different MCP (Model Context Protocol) clients to enable AI-powered learning analytics:
+Learn [how to connect LearnMCP-xAPI with different MCP (Model Context Protocol) clients](MCP-Client-Integrations) to enable AI-powered learning analytics:
 
 - [Claude Desktop Integration](Claude-Desktop-Setup) - Step-by-step guide for connecting with Claude Desktop
 - More client integrations coming soon...
