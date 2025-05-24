@@ -24,3 +24,5 @@ This guide covers:
 - Configuring LearnMCP-xAPI to connect
 - Testing the integration
 - Viewing learning statements in the web interface
+
+**More LRS integration guides coming soon...**
