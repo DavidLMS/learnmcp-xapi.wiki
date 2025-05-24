@@ -6,9 +6,9 @@ This space is here to give you a quick overview, but for more detailed informati
 
 For a thorough look at LearnMCP-xAPI's functions, parameters, and how everything works under the hood, head over to our [Documentation page](https://davidlms.github.io/learnmcp-xapi/docs). This documentation is generated with pdoc and is a great resource for understanding the code of LearnMCP-xAPI.
 
-## [LRS Integrations](LRS-Integrations)
+## LRS Integrations
 
-LearnMCP-xAPI is designed to work with any xAPI 1.0.3 compliant Learning Record Store. We provide detailed guides for setting up and integrating with different LRS solutions:
+LearnMCP-xAPI is designed to work with any xAPI 1.0.3 compliant Learning Record Store. We provide [detailed guides for setting up and integrating with different LRS solutions](LRS-Integrations):
 
 - [SQL LRS Integration](SQL-LRS-Setup) - Complete setup guide for SQL LRS as your local development LRS
 - More LRS integrations coming soon...
