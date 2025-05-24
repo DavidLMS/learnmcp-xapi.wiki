@@ -6,18 +6,18 @@ This space is here to give you a quick overview, but for more detailed informati
 
 For a thorough look at LearnMCP-xAPI's functions, parameters, and how everything works under the hood, head over to our [Documentation page](https://davidlms.github.io/learnmcp-xapi/docs). This documentation is generated with pdoc and is a great resource for understanding the code of LearnMCP-xAPI.
 
-## LRS Integrations
+## [LRS Integrations](LRS-Integrations)
 
 LearnMCP-xAPI is designed to work with any xAPI 1.0.3 compliant Learning Record Store. We provide detailed guides for setting up and integrating with different LRS solutions:
 
-- [SQL LRS Integration](LRS-Integrations/SQL-LRS-Setup) - Complete setup guide for SQL LRS as your local development LRS
+- [SQL LRS Integration](SQL-LRS-Setup) - Complete setup guide for SQL LRS as your local development LRS
 - More LRS integrations coming soon...
 
-## MCP Client Integrations
+## [MCP Client Integrations](MCP-Client-Integrations)
 
 Learn how to connect LearnMCP-xAPI with different MCP (Model Context Protocol) clients to enable AI-powered learning analytics:
 
-- [Claude Desktop Integration](MCP-Client-Integrations/Claude-Desktop-Setup) - Step-by-step guide for connecting with Claude Desktop
+- [Claude Desktop Integration](Claude-Desktop-Setup) - Step-by-step guide for connecting with Claude Desktop
 - More client integrations coming soon...
 
 ## Devlog
