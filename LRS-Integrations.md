@@ -16,7 +16,7 @@ A Learning Record Store (LRS) is a server that stores and provides access to lea
 - Full xAPI 1.0.3 compliance
 - Perfect for development and prototyping
 
-**Setup Guide:** [LRSQL Integration Guide](LRSQL-Setup)
+**Setup Guide:** [SQL LRS Integration Guide](SQL-LRS-Setup)
 
 This guide covers:
 - Downloading and starting LRSQL
