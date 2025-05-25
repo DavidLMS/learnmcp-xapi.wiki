@@ -63,24 +63,21 @@ Once LRS SQL is running, you need to create API credentials for LearnMCP-xAPI to
 ### Step 1: Access the Admin Interface
 
 1. **Open your browser** and go to `http://localhost:8080`
-2. **Login with default credentials** (check the startup logs for the admin username and password)
+2. **Login with credentials adminUserDefault and adminPassDefault**
 
-### Step 2: Create New Credentials
+### Step 2: Create New Credentials (API Keys)
 
-1. **Navigate to Credentials**: Look for a "Credentials" or "API Keys" section in the admin interface
-2. **Click "Create New Credential"** or similar button
-3. **Configure the credential**:
-   - **Name**: Give it a descriptive name like "LearnMCP-xAPI"
+1. **Navigate to Credentials**: Look for a "Credentials management" section in the admin interface
+2. **Click "Add New Credentials"**
+3. **Configure the credential** (Optional):
+   - **Label**: Give it a descriptive name like "LearnMCP-xAPI"
    - **Permissions**: Ensure it has read and write permissions for statements
-   - **Scope**: Set to "All" or configure specific permissions as needed
-
-4. **Save the credential**: Click "Create" or "Save"
 
 ### Step 3: Record Your API Key and Secret
 
 After creating the credential, you'll see:
 - **API Key**: A string like `abc123def456` (this is your LRS_KEY)
-- **API Secret**: A longer string like `xyz789uvw012` (this is your LRS_SECRET)
+- **API Key Secret**: A longer string like `xyz789uvw012` (this is your LRS_SECRET)
 
 **⚠️ Important**: Copy both values immediately and store them securely.
 
