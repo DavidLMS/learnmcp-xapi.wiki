@@ -22,7 +22,5 @@ This guide covers:
 - Downloading and starting LRSQL
 - Creating API credentials
 - Configuring LearnMCP-xAPI to connect
-- Testing the integration
-- Viewing learning statements in the web interface
 
 **More LRS integration guides coming soon...**
