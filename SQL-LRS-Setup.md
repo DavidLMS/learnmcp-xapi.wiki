@@ -51,8 +51,7 @@ Before starting LRS SQL, you need to set up admin credentials:
 
 3. **Wait for startup**: You should see output indicating that LRS SQL is starting up. Look for a message like:
    ```
-   LRS SQL started on port 8080
-   Access the admin interface at http://localhost:8080
+   Starting new webserver at host 0.0.0.0, HTTP port 8080, and SSL port 8443
    ```
 
 4. **Verify it's running**: Open your web browser and navigate to `http://localhost:8080`. You should see the LRS SQL admin interface.
