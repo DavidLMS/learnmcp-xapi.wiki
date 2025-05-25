@@ -34,7 +34,5 @@ This comprehensive guide covers:
 - Setting up the MCP server connection
 - Configuring unique student identifiers
 - Testing the integration with example activities
-- Troubleshooting common setup issues
-- Multi-student deployment scenarios
 
 **More client integration guides coming soon...**
