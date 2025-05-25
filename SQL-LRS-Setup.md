@@ -26,7 +26,9 @@ Before starting LRS SQL, you need to set up admin credentials:
 
 1. **Navigate to the config directory** in the extracted LRS SQL folder
 
-2. **Edit the config/LRS SQL.json file** using any text editor
+2. **Rename lrsql.json.example to lrsql.json**
+
+2. **Edit the config/lrsql.json file** using any text editor
 
 3. **Set your admin credentials** by updating these fields:
    ```json
