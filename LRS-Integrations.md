@@ -12,7 +12,7 @@ LearnMCP-xAPI's plugin system allows you to easily switch between different LRS 
 
 LearnMCP-xAPI currently supports the following LRS plugins:
 
-## [LRS SQL](https://github.com/yetanalytics/lrsql) - Development & Testing
+## LRS SQL
 
 [LRS SQL](https://github.com/yetanalytics/lrsql) is an open-source, lightweight LRS perfect for development and testing environments.
 
@@ -33,9 +33,9 @@ LRSQL_SECRET=your-api-secret
 
 **Setup Guide:** [LRS SQL Setup Guide](LRS-SQL-Setup)
 
-## Ralph LRS - Enterprise Production
+## Ralph LRS
 
-[[Ralph LRS](https://github.com/openfun/ralph)](https://github.com/openfun/ralph) is an enterprise-grade LRS developed by France Université Numérique, designed for high-volume, production environments.
+[Ralph LRS](https://github.com/openfun/ralph) is an enterprise-grade LRS developed by France Université Numérique, designed for high-volume, production environments.
 
 **Key Features:**
 - Enterprise-grade performance and scalability
@@ -61,9 +61,9 @@ RALPH_OIDC_CLIENT_SECRET=your-client-secret
 
 **Setup Guide:** [Ralph LRS Setup Guide](Ralph-LRS-Setup)
 
-## Veracity Learning - Cloud & Self-Hosted
+## Veracity Learning
 
-[[Veracity Learning](https://lrs.io/)](https://lrs.io) provides both cloud-hosted and self-hosted LRS solutions with advanced analytics and visualization capabilities.
+[Veracity Learning](https://lrs.io) provides both cloud-hosted and self-hosted LRS solutions with advanced analytics and visualization capabilities.
 
 **Key Features:**
 - Full xAPI 1.0.3 compliance (all 1,200 requirements)
