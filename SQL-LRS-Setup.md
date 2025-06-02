@@ -1,3 +1,5 @@
+# LRS SQL Setup Guide
+
 LRS SQL is an open-source xAPI Learning Record Store from Yet Analytics that provides a simple, lightweight solution for storing and managing learning records. This guide will walk you through the complete setup process, from downloading LRS SQL to testing your integration with LearnMCP-xAPI.
 
 ## What is LRS SQL?
@@ -76,24 +78,27 @@ Once LRS SQL is running, you need to create API credentials for LearnMCP-xAPI to
 ### Step 3: Record Your API Key and Secret
 
 After creating the credential, you'll see:
-- **API Key**: A string like `abc123def456` (this is your LRS_KEY)
-- **API Key Secret**: A longer string like `xyz789uvw012` (this is your LRS_SECRET)
+- **API Key**: A string like `abc123def456` (this is your LRSQL_KEY)
+- **API Key Secret**: A longer string like `xyz789uvw012` (this is your LRSQL_SECRET)
 
 **⚠️ Important**: Copy both values immediately and store them securely.
 
 ## Configuring LearnMCP-xAPI to Connect
 
-Now that LRS SQL is running and you have API credentials, configure LearnMCP-xAPI to connect.
+Now that LRS SQL is running and you have API credentials, configure LearnMCP-xAPI to connect using the LRS SQL plugin.
 
 ### Step 1: Update Your Environment Configuration
 
 Create or edit your `.env` file in the LearnMCP-xAPI directory:
 
 ```env
-# LRS Configuration
-LRS_ENDPOINT=http://localhost:8080
-LRS_KEY=your-api-key-here
-LRS_SECRET=your-api-secret-here
+# Plugin Selection
+LRS_PLUGIN=lrsql
+
+# LRS SQL Configuration
+LRSQL_ENDPOINT=http://localhost:8080
+LRSQL_KEY=your-api-key-here
+LRSQL_SECRET=your-api-secret-here
 
 # Actor Configuration (unique per student)
 ACTOR_UUID=student-alice-12345
@@ -107,5 +112,43 @@ LOG_LEVEL=INFO
 - `your-api-key-here`: Use the API Key from Step 3
 - `your-api-secret-here`: Use the API Secret from Step 3
 - `student-alice-12345`: Use a unique identifier for each student
+
+### Step 2: Test the Connection
+
+Start LearnMCP-xAPI to verify the connection:
+
+```bash
+python -m learnmcp_xapi.main
+```
+
+If configured correctly, you should see log messages indicating successful connection to the LRS SQL instance.
+
+## Troubleshooting
+
+### Common Issues
+
+**Connection Refused Error**
+- Verify LRS SQL is running on port 8080
+- Check that no firewall is blocking the connection
+- Ensure you're using `http://localhost:8080` (not https)
+
+**Authentication Failed Error**
+- Double-check your API key and secret
+- Verify the credentials have proper read/write permissions
+- Ensure you're using the API credentials, not the admin login credentials
+
+**Database Errors**
+- Make sure the SQLite database file is writable
+- Check available disk space
+- Restart LRS SQL if database corruption is suspected
+
+### Viewing Learning Records
+
+Once statements are being recorded, you can view them in the LRS SQL admin interface:
+
+1. Go to `http://localhost:8080`
+2. Login with your admin credentials
+3. Navigate to the "Statements" or "xAPI Statements" section
+4. You'll see all recorded learning activities from LearnMCP-xAPI
 
 LRS SQL provides a robust foundation for xAPI-based learning analytics. With this setup complete, you're ready to start capturing and analyzing learning activities through the LearnMCP-xAPI integration!
