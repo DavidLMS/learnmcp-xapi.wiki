@@ -1,5 +1,3 @@
-# Veracity Learning LRS Setup Guide
-
 Veracity Learning provides a full-featured xAPI 1.0.3 compliant Learning Record Store available both as a cloud service (SaaS) and for self-hosted deployments. It supports all 1,200 requirements of the xAPI specification and includes advanced analytics and visualization tools.
 
 ## What is Veracity Learning LRS?
