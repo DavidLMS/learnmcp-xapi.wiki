@@ -8,10 +8,7 @@ For a thorough look at LearnMCP-xAPI's functions, parameters, and how everything
 
 ## LRS Integrations
 
-LearnMCP-xAPI is designed to work with any xAPI 1.0.3 compliant Learning Record Store. We provide [detailed guides for setting up and integrating with different LRS solutions](LRS-Integrations):
-
-- [SQL LRS Integration](SQL-LRS-Setup) - Complete setup guide for SQL LRS as your local development LRS
-- More LRS integrations coming soon...
+LearnMCP-xAPI is designed to work with any xAPI 1.0.3 compliant Learning Record Store. We provide [detailed guides for setting up and integrating with different LRS solutions](LRS-Integrations).
 
 ## MCP Client Integrations
 
