@@ -1,5 +1,3 @@
-# Ralph LRS Setup Guide
-
 Ralph LRS is an enterprise-grade xAPI Learning Record Store developed by France Université Numérique (FUN). It provides a robust, scalable solution for storing and managing learning records with support for multiple authentication methods including Basic Auth and OpenID Connect (OIDC).
 
 ## What is Ralph LRS?
