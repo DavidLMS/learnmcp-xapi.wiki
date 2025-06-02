@@ -1,5 +1,3 @@
-# Plugin Development Guide
-
 LearnMCP-xAPI uses a modular plugin architecture that makes it easy to add support for new Learning Record Stores (LRS). This guide will walk you through creating your own LRS plugin, from understanding the architecture to implementing and testing a complete plugin.
 
 ## Plugin Architecture Overview
