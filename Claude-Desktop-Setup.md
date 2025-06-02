@@ -9,16 +9,16 @@ Claude Desktop with MCP integration transforms Claude from a general AI assistan
 - **Provide Personalized Recommendations**: Suggest next learning steps based on your data
 - **Track Skill Development**: Monitor progress across different subjects and skills
 
-The integration works by connecting Claude Desktop (the client) to LearnMCP-xAPI (the MCP server), which then communicates with your Learning Record Store.
+The integration works by connecting Claude Desktop (the client) to LearnMCP-xAPI (the MCP server), which then communicates with your Learning Record Store through the configured plugin.
 
 ## Prerequisites
 
 Before starting, ensure you have:
 
 - **Claude Desktop Application**: Latest version installed
-- **LearnMCP-xAPI Server**: Set up and running
+- **LearnMCP-xAPI Server**: Set up and running with your chosen LRS plugin
 - **Python Environment**: With LearnMCP-xAPI dependencies installed
-- **LRS Running**: LRS SQL or another compatible LRS
+- **LRS Running**: Your chosen LRS (LRS SQL, Ralph LRS, Veracity Learning, etc.)
 
 ## Setting Up the MCP Server Connection
 
@@ -49,8 +49,9 @@ Claude Desktop is not yet available on Linux. Linux users should build a custom 
 
 ### Step 3: Configure LearnMCP-xAPI Server
 
-Add the following configuration to your `claude_desktop_config.json` file:
+The configuration depends on which LRS plugin you're using. LearnMCP-xAPI uses environment variables to configure the appropriate plugin and connection settings.
 
+**Basic Configuration Structure:**
 ```json
 {
   "mcpServers": {
@@ -60,11 +61,9 @@ Add the following configuration to your `claude_desktop_config.json` file:
         "/absolute/path/to/learnmcp-xapi/run_server.py"
       ],
       "env": {
-        "ENV": "development",
-        "LRS_ENDPOINT": "http://localhost:8080",
-        "LRS_KEY": "your-lrs-api-key",
-        "LRS_SECRET": "your-lrs-api-secret",
+        "LRS_PLUGIN": "your-plugin-name",
         "ACTOR_UUID": "student-alice-12345",
+        "ENV": "development",
         "LOG_LEVEL": "INFO"
       }
     }
@@ -75,31 +74,17 @@ Add the following configuration to your `claude_desktop_config.json` file:
 **⚠️ Important Configuration Notes:**
 
 - **Use absolute paths**: Relative paths like `~/` or `.\` won't work
-- **Replace placeholders**: Update all the placeholder values with your actual configuration
+- **Plugin-specific variables**: Each LRS plugin requires different environment variables
 - **JSON syntax**: Ensure proper JSON formatting (use a JSON validator if needed)
 
-### Step 4: Find Your Absolute Paths
+## LRS Plugin Configuration Examples
 
-**Python Path:**
-```bash
-# On macOS/Linux
-which python3
+The environment variables you need depend on which LRS plugin you're using. Here are examples for common setups:
 
-# On Windows
-where python
-```
+### Example 1: LRS SQL Plugin
 
-**Project Path:**
-```bash
-# Navigate to your LearnMCP-xAPI directory and get the full path
-cd /path/to/learnmcp-xapi
-pwd  # On macOS/Linux
-cd  # On Windows (shows current directory)
-```
+For development and testing with LRS SQL:
 
-**Example configurations:**
-
-**macOS Example:**
 ```json
 {
   "mcpServers": {
@@ -109,11 +94,12 @@ cd  # On Windows (shows current directory)
         "/Users/alice/projects/learnmcp-xapi/run_server.py"
       ],
       "env": {
-        "ENV": "development",
-        "LRS_ENDPOINT": "http://localhost:8080",
-        "LRS_KEY": "abc123def456",
-        "LRS_SECRET": "xyz789uvw012pqr345stu678",
+        "LRS_PLUGIN": "lrsql",
+        "LRSQL_ENDPOINT": "http://localhost:8080",
+        "LRSQL_KEY": "your-lrs-api-key",
+        "LRSQL_SECRET": "your-lrs-api-secret",
         "ACTOR_UUID": "student-alice-12345",
+        "ENV": "development",
         "LOG_LEVEL": "INFO"
       }
     }
@@ -121,7 +107,81 @@ cd  # On Windows (shows current directory)
 }
 ```
 
-**Windows Example:**
+### Example 2: Ralph LRS Plugin
+
+For enterprise deployment with Ralph LRS:
+
+```json
+{
+  "mcpServers": {
+    "learnmcp-xapi": {
+      "command": "/usr/local/bin/python3",
+      "args": [
+        "/Users/alice/projects/learnmcp-xapi/run_server.py"
+      ],
+      "env": {
+        "LRS_PLUGIN": "ralph",
+        "RALPH_ENDPOINT": "http://localhost:8100",
+        "RALPH_USERNAME": "your-username",
+        "RALPH_PASSWORD": "your-password",
+        "ACTOR_UUID": "student-alice-12345",
+        "ENV": "development",
+        "LOG_LEVEL": "INFO"
+      }
+    }
+  }
+}
+```
+
+### Other LRS Plugins
+
+For complete configuration details for all supported LRS plugins (Veracity Learning, custom plugins, etc.), see the [[LRS Integrations Guide](https://claude.ai/chat/LRS-Integrations)](LRS-Integrations).
+
+## Finding Your Absolute Paths
+
+### Python Path
+```bash
+# On macOS/Linux
+which python3
+
+# On Windows
+where python
+```
+
+### Project Path
+```bash
+# Navigate to your LearnMCP-xAPI directory and get the full path
+cd /path/to/learnmcp-xapi
+pwd  # On macOS/Linux
+cd  # On Windows (shows current directory)
+```
+
+### Complete Platform Examples
+
+**macOS Example (with LRS SQL):**
+```json
+{
+  "mcpServers": {
+    "learnmcp-xapi": {
+      "command": "/usr/local/bin/python3",
+      "args": [
+        "/Users/alice/projects/learnmcp-xapi/run_server.py"
+      ],
+      "env": {
+        "LRS_PLUGIN": "lrsql",
+        "LRSQL_ENDPOINT": "http://localhost:8080",
+        "LRSQL_KEY": "abc123def456",
+        "LRSQL_SECRET": "xyz789uvw012pqr345stu678",
+        "ACTOR_UUID": "student-alice-12345",
+        "ENV": "development",
+        "LOG_LEVEL": "INFO"
+      }
+    }
+  }
+}
+```
+
+**Windows Example (with Ralph LRS):**
 ```json
 {
   "mcpServers": {
@@ -131,11 +191,12 @@ cd  # On Windows (shows current directory)
         "C:\\Users\\Alice\\learnmcp-xapi\\run_server.py"
       ],
       "env": {
-        "ENV": "development",
-        "LRS_ENDPOINT": "http://localhost:8080",
-        "LRS_KEY": "abc123def456",
-        "LRS_SECRET": "xyz789uvw012pqr345stu678",
+        "LRS_PLUGIN": "ralph",
+        "RALPH_ENDPOINT": "http://localhost:8100",
+        "RALPH_USERNAME": "alice_learner",
+        "RALPH_PASSWORD": "secure_password_123",
         "ACTOR_UUID": "student-alice-12345",
+        "ENV": "development",
         "LOG_LEVEL": "INFO"
       }
     }
@@ -150,9 +211,9 @@ Each student must have a unique ACTOR_UUID to ensure their learning records are 
 ### Understanding ACTOR_UUID
 
 The ACTOR_UUID serves as:
-- **Student Identity**: Unique identifier for each learner.
-- **Data Separation**: Ensures learning records don't mix between students.
-- **Privacy Protection**: No personal information is stored, just a unique ID.
+- **Student Identity**: Unique identifier for each learner
+- **Data Separation**: Ensures learning records don't mix between students
+- **Privacy Protection**: No personal information is stored, just a unique ID
 
 ### Choosing Good ACTOR_UUIDs
 
@@ -168,23 +229,17 @@ The ACTOR_UUID serves as:
 
 ### Multi-Student Setup Example
 
-For different students using the same LRS:
+For different students using the same LRS, only the ACTOR_UUID needs to change:
 
 **Student Alice Configuration:**
 ```json
 {
-  "mcpServers": {
-    "learnmcp-xapi": {
-      "command": "/usr/local/bin/python3",
-      "args": ["/Users/alice/learnmcp-xapi/run_server.py"],
-      "env": {
-        "LRS_ENDPOINT": "https://school.edu/lrs",
-        "LRS_KEY": "shared-api-key",
-        "LRS_SECRET": "shared-api-secret",
-        "ACTOR_UUID": "student-alice-12345",
-        "LOG_LEVEL": "INFO"
-      }
-    }
+  "env": {
+    "LRS_PLUGIN": "lrsql",
+    "LRSQL_ENDPOINT": "https://school.edu/lrs",
+    "LRSQL_KEY": "shared-api-key",
+    "LRSQL_SECRET": "shared-api-secret",
+    "ACTOR_UUID": "student-alice-12345"
   }
 }
 ```
@@ -192,18 +247,12 @@ For different students using the same LRS:
 **Student Bob Configuration:**
 ```json
 {
-  "mcpServers": {
-    "learnmcp-xapi": {
-      "command": "/usr/local/bin/python3",
-      "args": ["/Users/bob/learnmcp-xapi/run_server.py"],
-      "env": {
-        "LRS_ENDPOINT": "https://school.edu/lrs",
-        "LRS_KEY": "shared-api-key",
-        "LRS_SECRET": "shared-api-secret",
-        "ACTOR_UUID": "student-bob-67890",
-        "LOG_LEVEL": "INFO"
-      }
-    }
+  "env": {
+    "LRS_PLUGIN": "lrsql",
+    "LRSQL_ENDPOINT": "https://school.edu/lrs",
+    "LRSQL_KEY": "shared-api-key",
+    "LRSQL_SECRET": "shared-api-secret",
+    "ACTOR_UUID": "student-bob-67890"
   }
 }
 ```
@@ -247,5 +296,15 @@ Check your learning history:
 > "Show me my recent learning activities"
 
 Claude should retrieve and display your recorded learning statements, including the Python practice session you just recorded.
+
+## Switching Between LRS Plugins
+
+To change which LRS plugin you're using, simply update the plugin configuration in your `claude_desktop_config.json`:
+
+1. **Change the LRS_PLUGIN value**: Update to your desired plugin name
+2. **Update plugin-specific variables**: Replace the plugin-specific environment variables
+3. **Restart Claude Desktop**: Restart the application to load the new configuration
+
+For detailed configuration options for all supported LRS plugins, see the [[LRS Integrations Guide](https://claude.ai/chat/LRS-Integrations)](LRS-Integrations).
 
 The combination of Claude Desktop and LearnMCP-xAPI creates a powerful personalized learning environment that grows smarter as you use it. Your AI learning companion is now ready to help you achieve your educational goals!
