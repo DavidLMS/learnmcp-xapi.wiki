@@ -1,5 +1,3 @@
-# LRS SQL Setup Guide
-
 LRS SQL is an open-source xAPI Learning Record Store from Yet Analytics that provides a simple, lightweight solution for storing and managing learning records. This guide will walk you through the complete setup process, from downloading LRS SQL to testing your integration with LearnMCP-xAPI.
 
 ## What is LRS SQL?
