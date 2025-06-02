@@ -582,25 +582,7 @@ def create_plugin(plugin_name: str, config: dict):
 
 ### Documentation
 
-Update the main README.md to include your plugin in the supported LRS list:
-
-```markdown
-#### Your LRS (Custom)
-Your Learning Record Store integration with multiple authentication methods:
-
-```bash
-# Set plugin to your_lrs
-LRS_PLUGIN=your_lrs
-YOUR_LRS_ENDPOINT=https://your-lrs.example.com
-
-# Basic Authentication
-YOUR_LRS_USERNAME=your-username
-YOUR_LRS_PASSWORD=your-password
-
-# OR API Key Authentication
-YOUR_LRS_API_KEY=your-api-key
-```
-```
+Update the main README.md to include your plugin in the supported LRS list.
 
 ## Best Practices
 
