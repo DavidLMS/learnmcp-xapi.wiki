@@ -31,7 +31,7 @@ LRSQL_KEY=your-api-key
 LRSQL_SECRET=your-api-secret
 ```
 
-**Setup Guide:** [LRS SQL Setup Guide](LRS-SQL-Setup)
+**Setup Guide:** [LRS SQL Setup Guide](SQL-LRS-Setup)
 
 ## Ralph LRS
 
