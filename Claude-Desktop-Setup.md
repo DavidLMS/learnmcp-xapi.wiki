@@ -135,7 +135,7 @@ For enterprise deployment with Ralph LRS:
 
 ### Other LRS Plugins
 
-For complete configuration details for all supported LRS plugins (Veracity Learning, custom plugins, etc.), see the [[LRS Integrations Guide](https://claude.ai/chat/LRS-Integrations)](LRS-Integrations).
+For complete configuration details for all supported LRS plugins (Veracity Learning, custom plugins, etc.), see the [LRS Integrations Guide](LRS-Integrations).
 
 ## Finding Your Absolute Paths
 
@@ -305,6 +305,6 @@ To change which LRS plugin you're using, simply update the plugin configuration 
 2. **Update plugin-specific variables**: Replace the plugin-specific environment variables
 3. **Restart Claude Desktop**: Restart the application to load the new configuration
 
-For detailed configuration options for all supported LRS plugins, see the [[LRS Integrations Guide](https://claude.ai/chat/LRS-Integrations)](LRS-Integrations).
+For detailed configuration options for all supported LRS plugins, see the [LRS Integrations Guide](LRS-Integrations).
 
 The combination of Claude Desktop and LearnMCP-xAPI creates a powerful personalized learning environment that grows smarter as you use it. Your AI learning companion is now ready to help you achieve your educational goals!
